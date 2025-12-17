@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="m-0">Employee Dashboard</h3>
+  <div class="text-muted">Update your personal information</div>
+ </div>
+
+<div class="card">
+  <div class="card-body">
+    <form id="emp-form" onsubmit="saveMyDetails(event)">
+      <div class="mb-2">
+        <label class="form-label">Name</label>
+        <input id="emp-name" class="form-control" value="{{ name or '' }}" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Salary</label>
+        <input id="emp-salary" class="form-control" value="{{ salary or '' }}" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Contact</label>
+        <input id="emp-contact" class="form-control" value="{{ contact or '' }}" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Aadhar</label>
+        <input id="emp-aadhar" class="form-control" value="{{ aadhar or '' }}" />
+      </div>
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</div>
+
+<script>
+async function saveMyDetails(e){
+  e.preventDefault();
+  const body = {
+    name: document.getElementById("emp-name").value,
+    salary: document.getElementById("emp-salary").value,
+    contact: document.getElementById("emp-contact").value,
+    aadhar: document.getElementById("emp-aadhar").value,
+  };
+  const res = await fetch("/employee/api/me", {
+    method:"POST",
+    headers:{'Content-Type':'application/json', 'X-CSRF-Token': (window.CSRF_TOKEN || getCookie('csrf_token'))},
+    body: JSON.stringify(body)
+  });
+  
+  if(res.ok){ 
+    alert("Saved!"); 
+    location.reload(); 
+  } else {
+    const errorData = await res.json().catch(() => ({}));
+    if (!window.handleCSRFError(res, errorData)) {
+      alert("Failed to save. Please try again.");
+    }
+  }
+}
+
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+}
+</script>
+{% endblock %}

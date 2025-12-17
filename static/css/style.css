@@ -1,0 +1,89 @@
+/* Blue/White Theme Overrides */
+:root {
+  --brand-primary: #0d6efd; /* Bootstrap primary */
+  --brand-primary-dark: #0b5ed7;
+  --brand-bg: #f8fbff; /* very light blue background */
+  --brand-surface: #ffffff;
+  --brand-border: #e3eefc;
+  --brand-text: #0b2239; /* dark blue-gray */
+  --brand-muted: #577592; /* muted blue-gray */
+  --link: #0a58ca;
+}
+
+body {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+}
+
+.navbar.bg-primary {
+  background-color: var(--brand-primary) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #fff !important;
+}
+
+.card {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  box-shadow: 0 4px 16px rgba(13, 110, 253, 0.06);
+  border-radius: .75rem;
+}
+
+.card-header {
+  background: linear-gradient(180deg, #f2f7ff, #ffffff);
+  border-bottom: 1px solid var(--brand-border);
+  color: var(--brand-muted);
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid var(--brand-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+
+.btn-success {
+  background-color: #1f8b4c;
+  border-color: #1f8b4c;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: #187142;
+  border-color: #187142;
+}
+
+table.table thead th {
+  background: #f2f7ff;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+table.table tbody tr:nth-child(even) {
+  background: #fafcff;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--brand-primary-dark);
+}

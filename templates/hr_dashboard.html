@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="m-0">HR Dashboard</h3>
+  <div class="text-muted">Manage your profile and assigned employees</div>
+ </div>
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">My Profile</div>
+      <div class="card-body">
+        <p><strong>Username:</strong> <span id="hr-username"></span></p>
+        <p><strong>Name:</strong> <span id="hr-name"></span></p>
+        <p><strong>Contact:</strong> <span id="hr-contact"></span></p>
+        <p><strong>Salary:</strong> <span id="hr-salary"></span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-header">My Details</div>
+  <div class="card-body">
+    <form id="hr-form" onsubmit="saveHrDetails(event)">
+      <div class="mb-2">
+        <label class="form-label">Name</label>
+        <input id="my-hr-name" class="form-control" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Contact</label>
+        <input id="my-hr-contact" class="form-control" />
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Salary</label>
+        <input id="my-hr-salary" class="form-control" />
+      </div>
+      <button class="btn btn-primary">Save</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+<div class="row">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">My Employees</div>
+      <div class="card-body">
+        <ul id="hr-emp-list" class="list-group"></ul>
+      </div>
+    </div>
+
+  <div class="card">
+  <div class="card-header">Other Employees</div>
+  <div class="card-body">
+    <ul id="hr-other-emp-list" class="list-group"></ul>
+  </div>
+ </div>
+
+
+
+  <div class="col-md-7">
+    <div class="card mb-3">
+      <div class="card-header">Selected Employee Record</div>
+      <div class="card-body">
+        <form onsubmit="saveEmployee(event)">
+          <div class="mb-2">
+            <label class="form-label">Name</label>
+            <input id="emp-name" class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Salary</label>
+            <input id="emp-salary" class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contact</label>
+            <input id="emp-contact" class="form-control" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Aadhar</label>
+            <input id="emp-aadhar" class="form-control" />
+          </div>
+          <button class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

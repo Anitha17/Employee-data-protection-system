@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="m-0">Admin Dashboard</h3>
+  <div class="d-flex gap-2">
+    <div class="stat d-flex align-items-center gap-2">
+      <span class="badge text-bg-primary">Admins</span>
+      <strong>{{ admins|length }}</strong>
+    </div>
+    <div class="stat d-flex align-items-center gap-2">
+      <span class="badge text-bg-success">HRs</span>
+      <strong>{{ hrs|length }}</strong>
+    </div>
+    <div class="stat d-flex align-items-center gap-2">
+      <span class="badge text-bg-secondary">Employees</span>
+      <strong>{{ emps|length }}</strong>
+    </div>
+  </div>
+ </div>
+
+<div class="row g-4">
+
+  <!-- Admins Table -->
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Admins</span>
+        <div class="d-flex gap-2 align-items-center">
+          <input class="form-control form-control-sm" id="search-admins" placeholder="Search">
+  
+        </div>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped" id="table-admins">
+          <thead><tr><th>ID</th><th>Username</th><th>Created</th></tr></thead>
+          <tbody>
+            {% for u in admins %}
+            <tr><td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.created_at}}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- HRs Table -->
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>HRs</span>
+        <div class="d-flex gap-2 align-items-center">
+          <input class="form-control form-control-sm" id="search-hrs" placeholder="Search">
+          
+        </div>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped" id="table-hrs">
+          <thead><tr><th>ID</th><th>Username</th><th>Created</th></tr></thead>
+          <tbody>
+            {% for u in hrs %}
+            <tr><td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.created_at}}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employees Table -->
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Employees</span>
+        <div class="d-flex gap-2 align-items-center">
+          <input class="form-control form-control-sm" id="search-emps" placeholder="Search">
+          
+        </div>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-striped" id="table-emps">
+          <thead><tr><th>ID</th><th>Username</th><th>Created</th></tr></thead>
+          <tbody>
+            {% for u in emps %}
+            <tr><td>{{u.id}}</td><td>{{u.username}}</td><td>{{u.created_at}}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card mb-4">
+      <div class="card-header">Assign Employee to HR</div>
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-5">
+            <select id="assign-hr" class="form-select">
+              {% for h in hrs %}
+              <option value="{{h.id}}">{{h.username}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-5">
+            <select id="assign-emp" class="form-select">
+              {% for e in emps %}
+              <option value="{{e.id}}">{{e.username}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-2">
+            <button class="btn btn-primary w-100" onclick="assignEmp()">Assign</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+
+
+  <div class="col-md-6">
+   <div class="card">
+    <div class="card-header">HR Details</div>
+    <div class="card-body">
+      <select id="hr-list" class="form-select mb-2">
+        {% for h in hrs %}
+        <option value="{{h.id}}">{{h.username}}</option>
+        {% endfor %}
+      </select>
+      <div class="mb-2">
+        <label>Name</label>
+        <input id="hr-name" class="form-control">
+      </div>
+      <div class="mb-2">
+        <label>Contact</label>
+        <input id="hr-contact" class="form-control">
+      </div>
+      <div class="mb-2">
+        <label>Salary</label>
+        <input id="hr-salary" class="form-control">
+      </div>
+      <button class="btn btn-success" onclick="saveHr()">Save</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header">Employee Details (View Only)
+         <span>Employee Details (View Only)</span>
+        
+      </div>
+
+      <div class="card-body">
+        <div class="mb-2">
+          <label for="emp-list">Select Employee</label>
+          <select id="emp-list" class="form-control">
+            {% for emp in emps %}
+              <option value="{{ emp.id }}">{{ emp.username }} (id {{ emp.id }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Name</label>
+          <input id="view-emp-name" class="form-control" disabled />
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Salary</label>
+          <input id="view-emp-salary" class="form-control" disabled />
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Contact</label>
+          <input id="view-emp-contact" class="form-control" disabled />
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Aadhar</label>
+          <input id="view-emp-aadhar" class="form-control" disabled />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+
